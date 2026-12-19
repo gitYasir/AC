@@ -1,15 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Azure Camel — Coming Soon</title>
+    <title>Azure Camel | Influencer marketing agency</title>
+    <meta
+      name="description"
+      content="Azure Camel is an influencer marketing agency that matches brands with creators and runs campaigns from first brief to final report."
+    />
+    <meta property="og:title" content="Azure Camel | Influencer marketing agency" />
+    <meta property="og:description" content="We match brands with creators who suit them." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0067c0" />
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230078d4'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'>AC</text></svg>"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css" />
     <style>
+      :root {
+        --azure: #0067c0;
+        --night: #0a2240;
+        --sand: #f6dcab;
+        --dune: #e3ad69;
+        --camel: #b9783d;
+        --white: #ffffff;
+        --mist: #edf5fc;
+
+        --display: "Unbounded Variable", "Trebuchet MS", sans-serif;
+        --body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --wrap: 68rem;
+        --gutter: clamp(1.25rem, 5vw, 3rem);
+        --space: clamp(4rem, 9vw, 7rem);
+      }
+
       *,
       *::before,
       *::after {
@@ -18,107 +44,727 @@
         padding: 0;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #0f0f0f;
-        color: #f0f0f0;
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        padding: 2rem;
+        background: var(--white);
+        color: var(--night);
+        font-family: var(--body);
+        font-size: 1.0625rem;
+        line-height: 1.65;
       }
 
-      .container {
-        text-align: center;
-        max-width: 520px;
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        line-height: 1.15;
+        text-wrap: balance;
       }
 
-      .logo {
-        width: 56px;
-        height: 56px;
-        background: #0078d4;
-        border-radius: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        font-weight: 700;
-        color: #ffffff;
-        letter-spacing: -0.03em;
-        margin: 0 auto 1.5rem;
-      }
-
-      .badge {
-        display: inline-block;
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #a0a0a0;
-        border: 1px solid #2e2e2e;
-        border-radius: 999px;
-        padding: 6px 16px;
-        margin-bottom: 2rem;
-      }
-
-      h1 {
-        font-size: clamp(2rem, 6vw, 3.5rem);
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-        margin-bottom: 1.25rem;
-        color: #ffffff;
-      }
-
-      p {
-        font-size: 1rem;
-        line-height: 1.7;
-        color: #888;
+      h2 {
+        font-size: clamp(1.6rem, 3.6vw, 2.5rem);
         margin-bottom: 2.5rem;
       }
 
-      .divider {
-        width: 40px;
-        height: 2px;
-        background: #2e2e2e;
-        margin: 0 auto 2.5rem;
+      h3 {
+        font-size: 1.15rem;
+        font-weight: 500;
       }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 4px;
+      }
+
+      /* keep focus rings visible on the blue and navy backgrounds */
+      .sky .button:focus-visible,
+      .contact .button:focus-visible,
+      .side-brand .button:focus-visible {
+        outline-color: var(--white);
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: calc(var(--wrap) + 2 * var(--gutter));
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+      }
+
+      .section {
+        padding-top: var(--space);
+        padding-bottom: var(--space);
+      }
+
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -5rem;
+        background: var(--white);
+        color: var(--night);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        z-index: 10;
+      }
+
+      .skip:focus {
+        top: 1rem;
+      }
+
+      /* Header and hero */
+
+      .sky {
+        background: var(--azure);
+        color: var(--white);
+        overflow: hidden;
+      }
+
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .brand svg {
+        width: 3rem;
+        height: 2.5rem;
+        overflow: visible;
+      }
+
+      nav {
+        display: flex;
+        gap: 2rem;
+      }
+
+      nav a {
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+      }
+
+      .hero {
+        padding-top: clamp(2.5rem, 7vw, 5.5rem);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 8.4vw, 5.75rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+        max-width: 11ch;
+      }
+
+      .hero p {
+        font-size: clamp(1.1rem, 2vw, 1.3rem);
+        max-width: 34rem;
+        margin-top: 1.5rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2rem;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 0.85rem 1.5rem;
+        border: 2px solid transparent;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
+      }
+
+      .button-sand {
+        background: var(--sand);
+        color: var(--night);
+      }
+
+      .button-sand:hover {
+        background: var(--white);
+      }
+
+      .button-line {
+        border-color: currentColor;
+      }
+
+      .button-line:hover {
+        background: var(--white);
+        color: var(--night);
+      }
+
+      .button-night {
+        background: var(--night);
+        color: var(--white);
+      }
+
+      .button-night:hover {
+        background: var(--azure);
+      }
+
+      .desert {
+        display: block;
+        width: 100%;
+        height: max(clamp(11rem, 24vw, 17rem), 14vw);
+        margin-top: 1rem;
+        margin-bottom: -1px;
+      }
+
+      /* The caravan walks in once, then rests */
+
+      .caravan {
+        --steps: 6;
+        animation: arrive 6s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+      }
+
+      .leg {
+        animation: step 1s ease-in-out var(--steps, 0);
+      }
+
+      .leg-b {
+        animation-direction: reverse;
+      }
+
+      @keyframes arrive {
+        from {
+          transform: translateX(-220px);
+        }
+      }
+
+      @keyframes step {
+        25% {
+          transform: rotate(11deg);
+        }
+        75% {
+          transform: rotate(-11deg);
+        }
+      }
+
+      /* What we do */
+
+      .services {
+        background: var(--sand);
+      }
+
+      .service-list {
+        list-style: none;
+      }
+
+      .service-list li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 0.5rem 2rem;
+        padding: 1.75rem 0;
+        border-top: 2px solid var(--dune);
+      }
+
+      .service-list p {
+        max-width: 36rem;
+      }
+
+      /* Brands and creators */
+
+      .sides {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: clamp(1.75rem, 4vw, 3rem);
+        border-radius: 1.5rem;
+      }
+
+      .side h3 {
+        font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .side ul {
+        margin: 1.25rem 0 2rem;
+        padding-left: 1.2rem;
+      }
+
+      .side li {
+        margin-bottom: 0.4rem;
+      }
+
+      .side .button {
+        margin-top: auto;
+      }
+
+      .side-brand {
+        background: var(--azure);
+        color: var(--white);
+      }
+
+      .side-creator {
+        background: var(--mist);
+      }
+
+      /* Process */
+
+      .process {
+        background: var(--night);
+        color: var(--white);
+      }
+
+      .steps {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        counter-reset: step;
+      }
+
+      .steps li {
+        position: relative;
+        padding: 4.5rem 1.5rem 0 0;
+        counter-increment: step;
+      }
+
+      .steps li::before {
+        content: counter(step);
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background: var(--sand);
+        color: var(--night);
+        font-family: var(--display);
+        font-weight: 600;
+      }
+
+      /* dotted trail between steps */
+      .steps li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: calc(1.5rem - 2px);
+        left: 3.5rem;
+        right: 0.5rem;
+        border-top: 4px dotted var(--camel);
+      }
+
+      .steps h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Commitments and questions */
+
+      .two-up {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: var(--space) clamp(2rem, 6vw, 5rem);
+        align-items: start;
+      }
+
+      .two-up h2 {
+        font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+        margin-bottom: 1.75rem;
+      }
+
+      .promises {
+        list-style: none;
+      }
+
+      .promises li {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .promises li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 1.1rem;
+        height: 0.55rem;
+        border-radius: 1.1rem 1.1rem 0 0;
+        background: var(--camel);
+      }
+
+      details {
+        border-bottom: 2px solid var(--mist);
+      }
+
+      summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.1rem 0;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        content: "+";
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--azure);
+      }
+
+      details[open] summary::after {
+        content: "−";
+      }
+
+      details p {
+        padding-bottom: 1.25rem;
+        max-width: 36rem;
+      }
+
+      /* Contact */
 
       .contact {
-        font-size: 0.875rem;
-        color: #555;
+        background: var(--azure);
+        color: var(--white);
       }
 
-      .contact a {
-        color: #a0a0a0;
-        text-decoration: none;
-        border-bottom: 1px solid #333;
-        transition:
-          color 0.2s,
-          border-color 0.2s;
+      .contact h2 {
+        font-size: clamp(2rem, 5.5vw, 3.75rem);
+        max-width: 14ch;
+        margin-bottom: 1.25rem;
       }
 
-      .contact a:hover {
-        color: #f0f0f0;
-        border-color: #666;
+      .contact p {
+        max-width: 34rem;
+      }
+
+      footer {
+        background: var(--night);
+        color: var(--white);
+        font-size: 0.95rem;
+      }
+
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+
+      @media (max-width: 800px) {
+        nav {
+          display: none;
+        }
+
+        .service-list li,
+        .sides,
+        .two-up {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2rem;
+        }
+
+        .steps li {
+          padding: 0 0 0 4.25rem;
+          min-height: 3rem;
+        }
+
+        .steps li:not(:last-child)::after {
+          top: 3.5rem;
+          bottom: -1.5rem;
+          left: calc(1.5rem - 2px);
+          right: auto;
+          border-top: 0;
+          border-left: 4px dotted var(--camel);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .caravan,
+        .leg {
+          animation: none;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <div class="logo">AC</div>
-      <span class="badge">Azure Camel</span>
-      <h1>Something's on the way.</h1>
-      <p>
-        We're building something new. Check back soon, it'll be worth the wait.
-      </p>
-      <div class="divider"></div>
-      <p class="contact">
-        Questions? Reach us at
-        <a href="mailto:Yasir@AzureCamel.com">Yasir@AzureCamel.Org</a>
-      </p>
+    <!-- Camel drawing, reused by the logo and the hero -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="camel" viewBox="0 0 120 100" overflow="visible">
+        <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="leg leg-a" style="transform-origin: 30px 54px" d="M30 54 24 76 26 96" />
+          <path class="leg leg-b" style="transform-origin: 40px 56px" d="M40 56 45 76 41 96" />
+          <path class="leg leg-b" style="transform-origin: 70px 55px" d="M70 55 66 76 69 96" />
+          <path class="leg leg-a" style="transform-origin: 80px 53px" d="M80 53 84 76 82 96" />
+          <path stroke-width="3" d="M17 49C9 52 9 62 10 69" />
+        </g>
+        <path
+          fill="currentColor"
+          d="M14 52C16 42 25 41 32 39C39 23 49 17 57 24C64 30 68 43 79 43C87 43 87 29 92 20C94 15 98 12 103 13L104 8L108 14C113 16 118 18 118 22C117 27 111 25 105 25C101 27 101 31 99 37C96 52 90 62 78 61C66 65 45 65 31 61C20 63 14 60 14 52Z"
+        />
+      </symbol>
+      <!-- Logo version: white outline, azure fill. Legs and tail are single white lines. -->
+      <symbol id="camel-outline" viewBox="0 0 120 100" overflow="visible">
+        <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 54 24 76 26 96" />
+          <path d="M40 56 45 76 41 96" />
+          <path d="M70 55 66 76 69 96" />
+          <path d="M80 53 84 76 82 96" />
+          <path d="M17 49C9 52 9 62 10 69" />
+        </g>
+        <path
+          fill="#0067c0"
+          stroke="#ffffff"
+          stroke-width="5"
+          stroke-linejoin="round"
+          d="M14 52C16 42 25 41 32 39C39 23 49 17 57 24C64 30 68 43 79 43C87 43 87 29 92 20C94 15 98 12 103 13L104 8L108 14C113 16 118 18 118 22C117 27 111 25 105 25C101 27 101 31 99 37C96 52 90 62 78 61C66 65 45 65 31 61C20 63 14 60 14 52Z"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="sky">
+      <header class="wrap bar">
+        <a class="brand" href="#">
+          <svg viewBox="0 0 120 100" aria-hidden="true"><use href="#camel-outline" /></svg>
+          Azure Camel
+        </a>
+        <nav aria-label="Main">
+          <a href="#services">What we do</a>
+          <a href="#process">How it works</a>
+          <a href="#questions">Questions</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <div class="wrap hero">
+        <h1>Good stories travel.</h1>
+        <p>
+          Azure Camel is an influencer marketing agency. We match brands with
+          creators who suit them, then run the campaign from first brief to
+          final report.
+        </p>
+        <div class="actions">
+          <a class="button button-sand" href="mailto:Yasir@AzureCamel.org?subject=Brand%20enquiry">Plan a campaign</a>
+          <a class="button button-line" href="mailto:Yasir@AzureCamel.org?subject=Creator%20enquiry">Join as a creator</a>
+        </div>
+      </div>
+
+      <svg class="desert" viewBox="0 0 1440 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <circle cx="1290" cy="108" r="36" fill="#f6dcab" />
+        <path fill="#b9783d" d="M0 190C170 130 300 120 470 160C640 200 760 110 940 120C1120 130 1230 200 1440 150V260H0Z" />
+        <path fill="#e3ad69" d="M0 215C230 160 420 225 650 205C820 190 910 170 1060 171C1200 172 1320 176 1440 190V260H0Z" />
+        <g class="caravan" style="color: #0a2240">
+          <use href="#camel" x="990" y="94" width="96" height="80" />
+          <use href="#camel" x="1120" y="94" width="96" height="80" />
+          <use href="#camel" x="1250" y="84" width="112" height="93" />
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            d="M1082 114Q1108 146 1132 135M1212 114Q1240 148 1266 135"
+          />
+        </g>
+        <path fill="#f6dcab" d="M0 232C200 205 380 250 620 232C860 214 1000 190 1210 195C1320 198 1390 205 1440 212V260H0Z" />
+      </svg>
     </div>
+
+    <main id="main">
+      <section class="services section" id="services">
+        <div class="wrap">
+          <h2>What we do</h2>
+          <ul class="service-list">
+            <li>
+              <h3>Creator matching</h3>
+              <p>
+                We look for creators whose audience, tone and values fit your
+                brand, not only the ones with the biggest numbers.
+              </p>
+            </li>
+            <li>
+              <h3>Campaign planning</h3>
+              <p>
+                Goals, platforms, formats, budget and timings, agreed before
+                anyone starts filming.
+              </p>
+            </li>
+            <li>
+              <h3>Campaign management</h3>
+              <p>
+                We handle outreach, contracts, deadlines and approvals, so you
+                have one point of contact.
+              </p>
+            </li>
+            <li>
+              <h3>Reporting</h3>
+              <p>
+                A plain summary of what went live, how it performed and what we
+                would change next time.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2>Who we work with</h2>
+          <div class="sides">
+            <div class="side side-brand">
+              <h3>Brands</h3>
+              <p>You have something worth talking about. We find the people who can talk about it well.</p>
+              <ul>
+                <li>Product and service launches</li>
+                <li>Ongoing creator partnerships</li>
+                <li>Content you can reuse, with usage rights agreed</li>
+              </ul>
+              <a class="button button-sand" href="mailto:Yasir@AzureCamel.org?subject=Brand%20enquiry">Email us about your brand</a>
+            </div>
+            <div class="side side-creator">
+              <h3>Creators</h3>
+              <p>You make the content. We bring suitable briefs and take care of the admin.</p>
+              <ul>
+                <li>Brand work that fits what you already post</li>
+                <li>Clear briefs, fees and deadlines</li>
+                <li>Help with the paperwork</li>
+              </ul>
+              <a class="button button-night" href="mailto:Yasir@AzureCamel.org?subject=Creator%20enquiry">Email us as a creator</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process section" id="process">
+        <div class="wrap">
+          <h2>How a campaign works</h2>
+          <ol class="steps">
+            <li>
+              <h3>Brief</h3>
+              <p>Tell us what you are promoting, who you want to reach and what you can spend.</p>
+            </li>
+            <li>
+              <h3>Match</h3>
+              <p>We suggest creators and explain why each one fits. You choose.</p>
+            </li>
+            <li>
+              <h3>Create</h3>
+              <p>Creators make content in their own voice. You approve it before it goes live.</p>
+            </li>
+            <li>
+              <h3>Report</h3>
+              <p>We share the results and what we learnt from them.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap two-up">
+          <div>
+            <h2>What you can count on</h2>
+            <ul class="promises">
+              <li>Paid partnerships are clearly labelled as ads.</li>
+              <li>Fees, deadlines and usage rights are agreed in writing.</li>
+              <li>Creators keep their own voice.</li>
+              <li>We will tell you if we don't think something will work.</li>
+            </ul>
+          </div>
+          <div id="questions">
+            <h2>Common questions</h2>
+            <details>
+              <summary>How much does a campaign cost?</summary>
+              <p>
+                It depends on how many creators, which platforms and what
+                content you need. Tell us your budget and we will tell you what
+                is realistic within it.
+              </p>
+            </details>
+            <details>
+              <summary>Which platforms do you cover?</summary>
+              <p>
+                We plan around where your audience spends its time, which is
+                often Instagram, TikTok or YouTube.
+              </p>
+            </details>
+            <details>
+              <summary>Do creators need a large following?</summary>
+              <p>
+                No. A smaller audience that trusts you can be a better fit than
+                a large one that scrolls past.
+              </p>
+            </details>
+            <details>
+              <summary>Can we start if we've never worked with creators?</summary>
+              <p>
+                Yes. We will explain each step and begin at a size that makes
+                sense for you.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact">
+        <div class="wrap">
+          <h2>Tell us what you have in mind.</h2>
+          <p>A couple of lines about your brand or your channel is enough to start.</p>
+          <div class="actions">
+            <a class="button button-sand" href="mailto:Yasir@AzureCamel.org">Yasir@AzureCamel.org</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Azure Camel</span>
+        <span>Influencer marketing agency</span>
+      </div>
+    </footer>
   </body>
 </html>
